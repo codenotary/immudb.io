@@ -15,7 +15,7 @@ function trackGoogle(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.route(/googletagmanager\.com|google-analytics\.com/, (route) =>
+  await page.route(/googletagmanager\.com|google-analytics\.com|cloudflareinsights\.com/, (route) =>
     route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
   )
 })
@@ -28,6 +28,13 @@ test('first visit shows the banner and loads nothing from Google', async ({ page
   await expect(banner(page)).toBeVisible()
   await page.waitForLoadState('networkidle')
   expect(hits).toEqual([])
+})
+
+test('the cookieless Cloudflare beacon loads without consent', async ({ page }) => {
+  const beacon = page.waitForRequest(/static\.cloudflareinsights\.com\/beacon\.min\.js/)
+  await page.goto('/')
+  await beacon
+  await expect(page.locator('script[data-cf-beacon]')).toHaveAttribute('data-cf-beacon', /1c3746c67dd94e7fbfd6fad784e199af/)
 })
 
 test('declining hides the banner for good and loads nothing', async ({ page }) => {
