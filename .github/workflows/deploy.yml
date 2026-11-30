@@ -89,14 +89,14 @@ jobs:
         # is passed straight through by `unsafe = true` -- Goldmark never parses
         # it as a link. This step is what closes that.
         #
-        # The templates emit exactly three <script> tags per page (the anti-FOUC
-        # theme script, the schema.org JSON-LD, and the module bundle), so a
-        # fourth came from content. If a page ever legitimately needs to *show*
+        # The templates emit exactly four <script> tags per page (the anti-FOUC
+        # theme script, the schema.org JSON-LD, the Cloudflare Web Analytics
+        # beacon, and the module bundle), so a fifth came from content. If a page ever legitimately needs to *show*
         # one of these strings, it trips this gate -- deliberately: raise the
         # expectation here rather than widening the door.
         run: |
           fail=0
-          expected_scripts=3
+          expected_scripts=4
 
           while IFS= read -r f; do
             n=$({ grep -o '<script' "$f" || true; } | wc -l)

@@ -13,6 +13,8 @@ enableGitInfo = true
   # GA4 measurement ID. Loaded only in production builds and only after the
   # visitor accepts the consent banner; see assets/js/consent.js. Empty disables.
   googleAnalytics = 'G-ELLNP48DRV'
+  # Cloudflare Web Analytics beacon token, cookieless, production builds only. Empty disables.
+  cloudflareBeacon = '1c3746c67dd94e7fbfd6fad784e199af'
   dockerCommand = 'docker run -d -p 3322:3322 -p 8080:8080 -it --name immudb codenotary/immudb:latest'
 
 # The blog posts carry tags for display only. Without this, Hugo generates a term

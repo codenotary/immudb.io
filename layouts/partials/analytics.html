@@ -7,7 +7,7 @@
      class="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-surface-1 px-4 py-4 shadow-lg sm:px-8">
   <div class="mx-auto flex max-w-[1600px] flex-wrap items-center gap-4">
     <p class="min-w-0 flex-1 text-sm text-text-secondary">
-      We use Google Analytics cookies to understand how the site is used. Nothing is loaded unless you accept.
+      We use Google Analytics cookies to understand how the site is used. They are loaded only if you accept.
       <a href="https://codenotary.com/privacy-policy" rel="noopener" class="text-text-primary underline">Privacy policy</a>
     </p>
     <div class="flex gap-2">
@@ -16,4 +16,8 @@
     </div>
   </div>
 </div>
+{{- end }}
+{{/* Cloudflare Web Analytics sets no cookies, so it loads without the consent banner. */}}
+{{- with and hugo.IsProduction site.Params.cloudflareBeacon }}
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
 {{- end }}
