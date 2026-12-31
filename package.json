@@ -43,7 +43,7 @@
     "npm": "^10.9 || >=11.21"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.16.0",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.65.0",
     "@tailwindcss/postcss": "^4.3.4",
     "http-server": "^14.1.1",
